@@ -72,6 +72,18 @@ Observed consequence on the 2026-07-29 shutdown: the per-node hard-kill pass rep
 for several nodes. Harmless — the shared `STOP` file over NFS is what actually stops islands, and all
 of them logged clean exits — but it looks like a failure and will mask a real one.
 
+### 7a. `GRACE=40` is far too short to drain a 15-minute game
+**[verified 2026-07-29]** Both stop scripts drop `STOP`, `sleep 40`, then hard-kill. But `MAX_MIN=15`,
+so a game started 30 seconds earlier gets killed ~14 minutes early and its fitness contribution is
+lost — the in-flight ES candidate silently ends up evaluated over 5 games instead of 6.
+
+On the 2026-07-29 shutdown all 34 distributed islands logged clean `STOP file present - island
+exiting` lines, but **only because the per-node hard-kill could not authenticate** (item 7) and they
+were left to drain naturally. The 4 head-node islands, where the local `pkill` works fine, were killed
+mid-game and logged no exit line at all. The graceful path is currently working by accident.
+
+Fix: poll for the JVMs to exit up to a timeout of `MAX_MIN + slack`, rather than sleeping a flat 40 s.
+
 ### 7b. `ClaudeTrainer` has no build step in the repo
 **[verified 2026-07-29]** `build.sh` compiles the 25 AI sources only; `src/claudetrainer/ClaudeTrainer.java`
 is compiled by hand into `trainer/classes/`, which `train.sh` and `deploy.sh` both consume. Those three
