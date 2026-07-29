@@ -1,0 +1,24 @@
+{
+  "java.project.sourcePaths": [
+    "src"
+  ],
+  // IDE scratch output ONLY. Must NOT be trainer/classes: train.sh runs with
+  // -cp "$JAR:$TRAINER/classes", so anything the Java extension auto-compiles there (with its own
+  // default JDK, producing class version 70) would clobber the JDK-25 build train.sh actually runs.
+  // Real artifacts are produced by build.sh (AI classes -> patched into the jar) and the manual
+  // ClaudeTrainer compile (-> trainer/classes). Nothing consumes build/ide-classes at runtime.
+  "java.project.outputPath": "build/ide-classes",
+  "java.project.referencedLibraries": [
+    "/Applications/TripleA.app/Contents/Resources/app/bin/game-headed-*.jar"
+  ],
+  // Pin the extension to TripleA's JDK 25 so even IDE-side compiles match class version 69.
+  "java.configuration.runtimes": [
+    {
+      "name": "JavaSE-25",
+      "path": "/opt/homebrew/opt/openjdk@25",
+      "default": true
+    }
+  ],
+  "java.configuration.updateBuildConfiguration": "automatic",
+  "java.compile.nullAnalysis.mode": "automatic"
+}

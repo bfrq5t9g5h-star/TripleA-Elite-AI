@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.davidcoppock.triplea-claude-sync</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/bin/bash</string>
+        <string>/Users/davidcoppock/triplea-claude-ai/cluster/sync-mac.sh</string>
+    </array>
+    <!-- Every 10 minutes: push local human-game experience up, pull cluster champion weights down -->
+    <key>StartInterval</key>
+    <integer>600</integer>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>StandardOutPath</key>
+    <string>/Users/davidcoppock/triplea-claude-ai/sync-launchd.log</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/davidcoppock/triplea-claude-ai/sync-launchd.log</string>
+</dict>
+</plist>

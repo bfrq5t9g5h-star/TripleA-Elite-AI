@@ -1,0 +1,30 @@
+# --- macOS / editor noise ---
+.DS_Store
+.claude/
+
+# --- build output (regenerate with ./build.sh) ---
+build/
+
+# --- runtime logs and generated reports ---
+*.log
+*.out
+dashboard.html
+dashboard-cluster.html
+
+# --- learned state ---
+# Weights and history are per-island ES state that lives on the cluster, not in git.
+# Committing them would make every training run a spurious diff.
+weights-*.properties
+history.csv
+history-old-*.csv
+experience/
+*.jsonl
+
+# --- machine-specific caches ---
+trainer/map-path.txt
+
+# --- manual pre-git backups, superseded by version control ---
+pre-m5-backup-*/
+islands-*-archive-*/
+best-*-archive-*/
+seed-*-archive-*/

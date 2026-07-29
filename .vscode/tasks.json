@@ -1,0 +1,18 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Compile Java (TripleA sources)",
+      "type": "shell",
+      "command": "/bin/bash",
+      "args": [
+        "-lc",
+        "set -euo pipefail; if ! javac -version >/dev/null 2>&1; then echo \"ERROR: no working javac found. Install a JDK (Temurin/OpenJDK 21+) and reopen VS Code.\"; exit 1; fi; JAR=$(ls /Applications/TripleA.app/Contents/Resources/app/bin/game-headed-*.jar 2>/dev/null | grep -v backup | head -1); if [ -z \"${JAR:-}\" ]; then echo \"ERROR: TripleA game-headed jar not found under /Applications/TripleA.app\"; exit 1; fi; mkdir -p trainer/classes; find src -name \\*.java -print0 | xargs -0 javac -cp \"$JAR\" -d trainer/classes"
+      ],
+      "group": "build",
+      "problemMatcher": [
+        "$javac"
+      ]
+    }
+  ]
+}
